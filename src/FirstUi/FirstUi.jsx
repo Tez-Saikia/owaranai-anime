@@ -14,12 +14,11 @@ function FirstUi() {
   };
 
   const fetchSearchResults = async (query) => {
-    if (!query.trim()) return; // If the query is empty, do not fetch
+    if (!query.trim()) return; 
 
     setLoading(true);
     
     try {
-      // Fetch Ghibli movies
       const ghibliResponse = await axios.get("https://ghibliapi.vercel.app/films");
       const ghibliResults = ghibliResponse.data.filter((movie) =>
         movie.title.toLowerCase().includes(query.toLowerCase())
@@ -43,12 +42,12 @@ function FirstUi() {
 
   const handleSearchSubmit = (e) => {
     e.preventDefault();
-    fetchSearchResults(inputValue); // Fetch results when form is submitted
+    fetchSearchResults(inputValue); 
   };
 
   const handleKeyDown = (event) => {
     if (event.key === "Enter") {
-      handleSearchSubmit(event); // Trigger the search when Enter is pressed
+      handleSearchSubmit(event); 
     }
   };
 

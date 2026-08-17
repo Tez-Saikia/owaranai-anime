@@ -9,12 +9,11 @@ function Nav() {
   const [sidebarOpen, setSidebarOpen] = useState(false);
   const navigate = useNavigate();
 
-  // Fetch suggestions from both APIs as user types
+  
   useEffect(() => {
     if (searchQuery.trim()) {
       const fetchSuggestions = async () => {
         try {
-          // Fetch Ghibli movies
           const ghibliResponse = await axios.get(
             "https://ghibliapi.vercel.app/films"
           );
@@ -28,7 +27,6 @@ function Nav() {
               type: "Ghibli",
             }));
 
-          // Fetch anime from Jikan API
           const animeResponse = await axios.get(
             `https://api.jikan.moe/v4/anime?q=${searchQuery}`
           );
@@ -38,7 +36,6 @@ function Nav() {
             type: "Anime",
           }));
 
-          // Combine results & update suggestions
           setSuggestions([...ghibliResults, ...animeResults]);
         } catch (error) {
           console.error("Error fetching suggestions:", error);
@@ -47,7 +44,7 @@ function Nav() {
 
       fetchSuggestions();
     } else {
-      setSuggestions([]); // Clear suggestions if searchQuery is empty
+      setSuggestions([]); 
     }
   }, [searchQuery]);
 
@@ -59,7 +56,6 @@ function Nav() {
     e.preventDefault();
     if (searchQuery.trim()) {
       try {
-        // Fetch Ghibli movies
         const ghibliResponse = await axios.get(
           "https://ghibliapi.vercel.app/films"
         );
@@ -67,13 +63,11 @@ function Nav() {
           movie.title.toLowerCase().includes(searchQuery.toLowerCase())
         );
 
-        // Fetch anime from Jikan API
         const animeResponse = await axios.get(
           `https://api.jikan.moe/v4/anime?q=${searchQuery}`
         );
         const animeResults = animeResponse.data.data;
 
-        // Navigate to search results with both datasets
         navigate("/search-results", {
           state: { movies: ghibliResults, anime: animeResults },
         });
@@ -84,11 +78,10 @@ function Nav() {
   };
 
   const handleSuggestionClick = (title) => {
-    setSearchQuery(title); // Set the search box with clicked suggestion
-    setSuggestions([]); // Hide suggestions
+    setSearchQuery(title); 
+    setSuggestions([]); 
   };
 
-  // Toggle the sidebar open/closed
   const toggleSidebar = () => {
     setSidebarOpen(!sidebarOpen);
   };
